@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Onboarding Wizard</title>
+<link rel="stylesheet" href="style.css">
+ <link rel="icon" type="image/png" href="assets/logo.png">
+
+</head>
+<body>
+
+<h1>Shop Onboarding Wizard</h1>
+
+
+<div class="steps">
+  <span class="step active">1</span>
+  <span class="step">2</span>
+  <span class="step">3</span>
+</div>
+
+<div class="step-content active" id="step1">
+  <h3>Select a Theme</h3>
+  <div class="theme-options">
+    <div class="theme-card" onclick="selectTheme(this, 'Bags')">
+      <img src="assets/bags-theme.png" alt="Bags Theme">
+      <span class="checkmark">✔</span>
+      <p>Bags Theme</p>
+    </div>
+    <div class="theme-card" onclick="selectTheme(this, 'Flex')">
+      <img src="assets/flex-theme.png" alt="Flex Theme">
+      <span class="checkmark">✔</span>
+      <p>Flex Theme</p>
+    </div>
+    <div class="theme-card" onclick="selectTheme(this, 'Chic')">
+      <img src="assets/chic-theme.png" alt="Chic Theme">
+      <span class="checkmark">✔</span>
+      <p>Chic Theme</p>
+    </div>
+  </div>
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<!--- Step 2 -->
+<div class="step-content" id="step2">
+  <h3>Add Product Type & Category</h3>
+  <input type="text" placeholder="Add a product type"><br>
+  <input type="text" placeholder="Add a category (optional)"><br>
+  <input type="text" placeholder="Add a sub-category (optional)"><br>
+  <button onclick="prevStep()">Back</button>
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<!-- Step 3 -->
+<div class="step-content" id="step3">
+  <h3>Lets Add Your First Product</h3>
+  <div class="form-preview">
+    <!---- Left- -->
+    <div class="form-section">
+      <h4>Basic Details</h4>
+      <input type="text" id="productName" placeholder="Product name"><br>
+      <textarea id="productDesc" placeholder="Product Description"></textarea><br>
+      <input type="file" id="productImage"><br>
+      <label><input type="checkbox" id="skuCheck"> This product has an SKU code</label><br>
+      <input type="text" id="skuCode" placeholder="e.g. PROD0001"><br>
+
+      <h4>Pricing Details</h4>
+      <label><input type="checkbox" id="gstCheck"> Price inclusive of GST</label><br>
+      <input type="number" id="netPrice" placeholder="Net price">
+    </div>
+
+    <!--=----Right -->
+    <div class="preview-section">
+      <img id="previewImg" src="assets/placeholder.jpg" alt="Preview">
+      <h4 id="previewTitle">Product title</h4>
+      <p id="previewDesc">Description will appear here...</p>
+      <p><span id="previewNetPrice">Rs 0</span></p>
+    </div>
+  </div>
+  <button onclick="prevStep()">Back</button>
+  <button onclick="alert('Form submitted!')">Submit</button>
+</div>
+
+<script src="script.js"></script>
+
+    <footer>
+        <p>&copy; 2025 Shop Onboarding Wizard designed by Chanukya Edem</p>
+        </footer>
+</body>
+</html>
